@@ -1,0 +1,141 @@
+﻿@{
+    ViewData["Title"] = "Incident Types List";
+}
+
+<h1>Incident Types - Call RESTful API from Client via jQuery.Ajax</h1>
+
+<div class="mb-3">
+    <button type="button" class="btn btn-primary" onclick="addNew();">
+        Create
+    </button>
+</div>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>IncidentTypeKietLgid</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody class="tblBody">
+    </tbody>
+</table>
+
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            loadData();
+
+                            function loadData() {
+                $.ajax({
+                    url: 'https://localhost:7061/api/IncidentTypeKietLgs',
+                    type: "GET",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        console.log("API result:", result);
+
+                        var data = Array.isArray(result) ? result : result.data;
+                        if (!data || data.length === 0) {
+                            $('.tblBody').html('<tr><td colspan="4">No data found</td></tr>');
+                            return;
+                        }
+
+                        var html = '';
+                        $.each(data, function (index, item) {
+                            html += '<tr>';
+                            html += '<td>' + item.incidentTypeKietLgid + '</td>';
+                            html += '<td>' + item.name + '</td>';
+                            html += '<td>' + item.description + '</td>';
+                            html += '<td>';
+                            html += '<button class="btn btn-sm btn-info me-1" onclick="editItem(' + item.incidentTypeKietLgid + ', \'' + item.name + '\', \'' + item.description + '\')">Edit</button>';
+                            html += '<button class="btn btn-sm btn-danger" onclick="deleteItem(' + item.incidentTypeKietLgid + ')">Delete</button>';
+                            html += '</td>';
+                            html += '</tr>';
+                        });
+
+                        $('.tblBody').html(html);
+                    },
+                    error: function (xhr, error) {
+                        alert("Failed to load data: " + xhr.statusText);
+                    }
+                });
+            }
+        });
+
+        function addNew() {
+            const name = prompt("Enter name:");
+            if (!name) {
+                alert("Name is required.");
+                return;
+            }
+
+            const description = prompt("Enter description:") ?? "";
+
+            $.ajax({
+                url: 'https://localhost:7061/api/IncidentTypeKietLgs',
+                type: 'POST',
+                contentType: 'application/json',
+                        data: JSON.stringify({
+            Name: name,
+            Description: description
+        }),
+                success: function () {
+                    alert("Created successfully!");
+                    location.reload();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert("Failed to create: " + xhr.statusText);
+                }
+            });
+        }
+
+        function editItem(id, currentName, currentDescription) {
+            const name = prompt("Edit name:", currentName);
+            if (!name) {
+                alert("Name is required.");
+                return;
+            }
+
+            const description = prompt("Edit description:", currentDescription ?? "");
+
+            $.ajax({
+                url: 'https://localhost:7061/api/IncidentTypeKietLgs/' + id,
+                type: 'PUT',
+                contentType: 'application/json',
+                        data: JSON.stringify({
+            IncidentTypeKietLgid: id,
+            Name: name,
+            Description: description
+        }),
+                success: function () {
+                    alert("Updated successfully!");
+                    location.reload();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert("Failed to update: " + xhr.statusText);
+                }
+            });
+        }
+
+        function deleteItem(id) {
+            if (!confirm("Are you sure you want to delete this item?")) return;
+
+            $.ajax({
+                url: 'https://localhost:7061/api/IncidentTypeKietLgs/' + id,
+                type: 'DELETE',
+                success: function () {
+                    alert("Deleted successfully!");
+                    location.reload();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert("Failed to delete: " + xhr.statusText);
+                }
+            });
+        }
+    </script>
+}

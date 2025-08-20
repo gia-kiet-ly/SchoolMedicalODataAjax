@@ -1,0 +1,6 @@
+@SchoolMedicalManagement.APIServices.BE.KietLG_HostAddress = http://localhost:5233
+
+GET {{SchoolMedicalManagement.APIServices.BE.KietLG_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

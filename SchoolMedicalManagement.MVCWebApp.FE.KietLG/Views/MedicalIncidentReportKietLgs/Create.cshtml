@@ -1,0 +1,83 @@
+﻿@model SchoolMedicalManagement.Repositories.KietLG.Models.MedicalIncidentReportKietLg
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Medical Incident Report</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="StudentName" class="control-label"></label>
+                <input asp-for="StudentName" class="form-control" />
+                <span asp-validation-for="StudentName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IncidentDate" class="control-label"></label>
+                <input asp-for="IncidentDate" class="form-control" type="date" />
+                <span asp-validation-for="IncidentDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SeverityLevel" class="control-label"></label>
+                <input asp-for="SeverityLevel" class="form-control" />
+                <span asp-validation-for="SeverityLevel" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DoctorInCharge" class="control-label"></label>
+                <input asp-for="DoctorInCharge" class="form-control" />
+                <span asp-validation-for="DoctorInCharge" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IsHospitalized" class="control-label"></label>
+                <select asp-for="IsHospitalized" class="form-control">
+                    <option value="">-- Select --</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+                <span asp-validation-for="IsHospitalized" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ReportedBy" class="control-label"></label>
+                <input asp-for="ReportedBy" class="form-control" />
+                <span asp-validation-for="ReportedBy" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IncidentTypeKietLgid" class="control-label"></label>
+                <select asp-for="IncidentTypeKietLgid" class="form-control" asp-items="ViewBag.IncidentTypeKietLgid"></select>
+                <span asp-validation-for="IncidentTypeKietLgid" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

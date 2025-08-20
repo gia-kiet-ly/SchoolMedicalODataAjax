@@ -1,0 +1,86 @@
+﻿@model SchoolMedicalManagement.Repositories.KietLG.ModelExtensions.PaginationResult<List<SchoolMedicalManagement.Repositories.KietLG.Models.MedicalIncidentReportKietLg>>
+
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<h3>Search</h3>
+
+<form asp-action="Index" method="get" class="form-inline mb-3">
+    <input type="number" name="severityLevel" class="form-control mr-2" placeholder="Mức độ nghiêm trọng"
+           value="@Context.Request.Query["severityLevel"]" />
+
+    <input type="text" name="studentName" class="form-control mr-2" placeholder="Tên học sinh"
+           value="@Context.Request.Query["studentName"]" />
+
+    @{
+        var incidentDateRaw = Context.Request.Query["incidentDate"];
+        string incidentDateStr = "";
+
+        if (DateTime.TryParse(incidentDateRaw, out var parsedDate))
+        {
+            incidentDateStr = parsedDate.ToString("yyyy-MM-dd"); // đúng format HTML
+        }
+    }
+    <input type="date" name="incidentDate" class="form-control mr-2" value="@incidentDateStr" />
+
+    <select name="isHospitalized" class="form-control mr-2">
+        <option value="">--Đã nhập viện?--</option>
+        <option value="true" selected="@(Context.Request.Query["isHospitalized"] == "true")">Có</option>
+        <option value="false" selected="@(Context.Request.Query["isHospitalized"] == "false")">Không</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Items[0].StudentName)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].IncidentDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].SeverityLevel)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].Description)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].DoctorInCharge)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].IsHospitalized)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].ReportedBy)</th>
+            <th>@Html.DisplayNameFor(model => model.Items[0].IncidentTypeKietLg.Name)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="listTableBody">
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.StudentName)</td>
+                <td>@Html.DisplayFor(modelItem => item.IncidentDate)</td>
+                <td>@Html.DisplayFor(modelItem => item.SeverityLevel)</td>
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                <td>@Html.DisplayFor(modelItem => item.DoctorInCharge)</td>
+                <td>@Html.DisplayFor(modelItem => item.IsHospitalized)</td>
+                <td>@Html.DisplayFor(modelItem => item.ReportedBy)</td>
+                <td>@Html.DisplayFor(modelItem => item.IncidentTypeKietLg.Name)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MedicalIncidentReportKietLgid">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.MedicalIncidentReportKietLgid">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.MedicalIncidentReportKietLgid">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="pagination" class="mt-3 d-flex gap-2">
+    @Html.PagedListPager(
+            new StaticPagedList<SchoolMedicalManagement.Repositories.KietLG.Models.MedicalIncidentReportKietLg>(
+            Model.Items, Model.CurrentPage, Model.PageSize, Model.TotalItems),
+            page => Url.Action("Index", new { currentPage = page })
+            )
+</div>

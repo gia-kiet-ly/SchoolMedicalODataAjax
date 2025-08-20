@@ -1,0 +1,81 @@
+﻿@model SchoolMedicalManagement.Repositories.KietLG.Models.MedicalIncidentReportKietLg
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>MedicalIncidentReport</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.StudentName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.StudentName)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IncidentDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IncidentDate)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.SeverityLevel)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SeverityLevel)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DoctorInCharge)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DoctorInCharge)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IsHospitalized)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IsHospitalized)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ReportedBy)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ReportedBy)
+        </dd>
+
+        <dt class="col-sm-2">
+            Ngày tạo báo cáo
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.CreatedDate.HasValue ? Model.CreatedDate.Value.ToString("dd/MM/yyyy HH:mm") : "Chưa có")
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IncidentTypeKietLg)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IncidentTypeKietLg.Name)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.MedicalIncidentReportKietLgid">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
